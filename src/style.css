@@ -1,0 +1,221 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: #e2e8f0;
+  background: #020617;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #111827, #020617 55%);
+  touch-action: manipulation;
+}
+
+#app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.game-shell {
+  width: min(720px, 100%);
+  display: grid;
+  gap: 12px;
+}
+
+.hud-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  font-size: 14px;
+}
+
+.hud-bar > div {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.board-wrapper {
+  position: relative;
+}
+
+#game-canvas {
+  width: min(100%, 600px);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 10px;
+  touch-action: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  text-align: center;
+  padding: 20px;
+  color: #f8fafc;
+  background: rgba(2, 6, 23, 0.5);
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.overlay.show {
+  display: grid;
+}
+
+.overlay.countdown {
+  font-size: clamp(56px, 14vw, 86px);
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+  animation: countdown-pop 0.32s ease-out;
+}
+
+.overlay.end-shake {
+  background: rgba(127, 29, 29, 0.45);
+  animation: end-shake 0.45s ease-in-out;
+}
+
+@keyframes countdown-pop {
+  from {
+    opacity: 0.4;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes end-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.actions button,
+.touch-controls button {
+  appearance: none;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.actions button {
+  padding: 8px 14px;
+}
+
+.touch-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 54px);
+  grid-template-rows: repeat(2, 54px);
+  gap: 6px;
+  justify-content: center;
+  user-select: none;
+}
+
+.touch-controls button {
+  font-size: 22px;
+  font-weight: 700;
+  min-height: 54px;
+}
+
+.touch-controls button[data-dir='UP'] {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.touch-controls button[data-dir='LEFT'] {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.touch-controls button[data-dir='DOWN'] {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.touch-controls button[data-dir='RIGHT'] {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.tips {
+  margin: 0;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+@media (min-width: 900px) {
+  .touch-controls {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  #app {
+    padding: 10px;
+  }
+
+  .game-shell {
+    gap: 10px;
+  }
+
+  .hud-bar {
+    font-size: 13px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .actions button {
+    flex: 1 1 30%;
+    min-width: 90px;
+  }
+
+  .touch-controls {
+    grid-template-columns: repeat(3, 64px);
+    grid-template-rows: repeat(2, 64px);
+    gap: 8px;
+  }
+
+  .touch-controls button {
+    min-height: 64px;
+    font-size: 26px;
+  }
+}
